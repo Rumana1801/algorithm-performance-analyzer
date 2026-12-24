@@ -10,6 +10,17 @@ A full-stack web app that runs the same sorting and searching algorithms in **Py
 - All implementations launch concurrently with Node.js child processes and `Promise.all()`
 - Each program times only its own algorithm
 
+## Application Screenshots
+
+### Sorting Performance
+![Sorting Performance](screenshots/sorting.png)
+
+### Searching Performance
+![Searching Performance](screenshots/searching.png)
+
+### Random Dataset Generator
+![Dataset Generator](screenshots/dataset-generator.png)
+
 ## Results
 
 Measured by running one implementation at a time (median of repeated runs), on random integers in a Replit environment (Intel Xeon Platinum 8581C, 4 logical cores). Times are in milliseconds.
