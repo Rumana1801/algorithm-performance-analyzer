@@ -17,7 +17,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
           <nav>
             <a 
-              href="https://github.com" 
+              href="https://github.com/Rumana1801/algorithm-performance-analyzer"
               target="_blank" 
               rel="noreferrer"
               className="text-muted-foreground hover:text-foreground transition-colors p-2 flex items-center gap-2 text-sm font-medium"
