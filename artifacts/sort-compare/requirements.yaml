@@ -1,0 +1,11 @@
+packages:
+  "framer-motion": "For smooth layout transitions and result reveal animations"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility for efficiently merging Tailwind CSS classes"
+  "@radix-ui/react-slot": "For reusable accessible components"
+
+images: []
+
+notes:
+  - "Assuming @workspace/api-client-react is properly configured to export useRunSort and its related types"
+  - "The file upload relies on FormData with a 'file' key, matching the OpenAPI specification"

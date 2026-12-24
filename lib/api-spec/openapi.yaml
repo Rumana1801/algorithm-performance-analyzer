@@ -1,0 +1,204 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: Sorting Algorithm Comparator API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: sort
+    description: Sorting algorithm operations
+  - name: search
+    description: Searching algorithm operations
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /sort:
+    post:
+      operationId: runSort
+      tags: [sort]
+      summary: Run sorting algorithms across languages
+      description: Upload a .txt or .csv file with numeric values, run Quick Sort and Merge Sort in Python, C++, and Rust, and return a performance comparison.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: Text or CSV file with numeric values
+      responses:
+        "200":
+          description: Sort completed successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SortResult"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /search:
+    post:
+      operationId: runSearch
+      tags: [search]
+      summary: Run searching algorithms across languages
+      description: Upload a .txt or .csv file with numeric values and a target number, run Linear Search and Binary Search in Python, C++, and Rust, and return a performance comparison.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file, target]
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: Text or CSV file with numeric values
+                target:
+                  type: string
+                  description: The numeric value to search for
+      responses:
+        "200":
+          description: Search completed successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SearchResult"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    LanguageResult:
+      type: object
+      required:
+        - language
+        - status
+        - executionTimeMs
+      properties:
+        language:
+          type: string
+          description: Programming language name (Python, C++, Rust)
+        status:
+          type: string
+          enum: [success, error]
+          description: Whether this implementation ran successfully
+        executionTimeMs:
+          type: number
+          nullable: true
+          description: Execution time in milliseconds, or null if an error occurred
+        foundAtIndex:
+          type: integer
+          nullable: true
+          description: 0-based index of the target in the original dataset, -1 if not found, null if not applicable or error
+        error:
+          type: string
+          description: Error message if status is error
+
+    AlgorithmComparison:
+      type: object
+      required:
+        - name
+        - implementations
+        - fastestLanguage
+      properties:
+        name:
+          type: string
+          description: Name of the algorithm
+        implementations:
+          type: array
+          items:
+            $ref: "#/components/schemas/LanguageResult"
+          description: Results for each language implementation
+        fastestLanguage:
+          type: string
+          nullable: true
+          description: Language with the lowest execution time, or null if all failed
+
+    SortResult:
+      type: object
+      required:
+        - fileName
+        - totalValues
+        - algorithms
+      properties:
+        fileName:
+          type: string
+          description: Name of the uploaded file
+        totalValues:
+          type: integer
+          description: Total number of values processed
+        algorithms:
+          type: array
+          items:
+            $ref: "#/components/schemas/AlgorithmComparison"
+          description: Comparison results for each sorting algorithm
+
+    SearchResult:
+      type: object
+      required:
+        - fileName
+        - totalValues
+        - targetValue
+        - algorithms
+      properties:
+        fileName:
+          type: string
+          description: Name of the uploaded file
+        totalValues:
+          type: integer
+          description: Total number of values in the dataset
+        targetValue:
+          type: number
+          description: The value that was searched for
+        algorithms:
+          type: array
+          items:
+            $ref: "#/components/schemas/AlgorithmComparison"
+          description: Comparison results for each searching algorithm
+
+    ErrorResponse:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: string
+          description: Human-readable error message
