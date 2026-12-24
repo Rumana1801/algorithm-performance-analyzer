@@ -34,8 +34,10 @@ Requires Node.js 20.19+ or 22.12+, pnpm, Python 3, g++ and rustc.
 ```bash
 pnpm install
 
-# Terminal 1: API (port 8080)
-pnpm --filter @workspace/api-server run dev
+
+
+# Terminal 1: API (port 8081)
+PORT=8081 pnpm --filter @workspace/api-server run dev
 
 # Terminal 2: frontend (http://localhost:5173)
 pnpm --filter @workspace/sort-compare run dev
